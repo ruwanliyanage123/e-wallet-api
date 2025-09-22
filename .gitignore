@@ -6,6 +6,8 @@
 .pnp.js
 .idea
 
+.env
+src/.env
 /prisma/.env
 
 # testing
@@ -27,3 +29,5 @@ yarn-error.log*
 
 #firebase
 firebase/firebase.js
+
+/src/generated/prisma
