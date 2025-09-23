@@ -37,24 +37,25 @@ model Portfolio {
 }
 
 model Category {
-  id    String   @id @default(cuid())   // ✅ String cuid ID
-  slug  String   @unique
+  id    Int     @id @default(autoincrement())
+  slug  String  @unique
   name  String
+
   assets Asset[]
 }
 
 model Asset {
   id          String    @id @default(cuid())
-  symbol      String?
+  symbol      String?   // AAPL, BTC, etc. optional for things like Real Estate
   name        String
-  categoryId  String     // ✅ must match Category.id
-  category    Category   @relation(fields: [categoryId], references: [id])
-  currency    String?
-  sharePrice  Decimal?
-  amount      Decimal?
+  categoryId  Int       // ✅ must match Category.id type
+  category    Category  @relation(fields: [categoryId], references: [id])
+  currency    String?   // USD/LKR/...
   meta        Json?
+
   holdings    AssetHolding[]
 }
+
 
 model AssetHolding {
   id           String       @id @default(cuid())

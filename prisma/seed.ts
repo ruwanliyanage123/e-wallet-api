@@ -9,26 +9,25 @@ async function main() {
         { slug: "real-estate", name: "Real Estate / REITs" },
         { slug: "commodities", name: "Commodities" },
         { slug: "crypto", name: "Crypto" },
-        { slug: "cash", name: "Cash" },
+        { slug: "cash", name: "Cash & Cash Equivalents" },
     ];
 
     for (const c of categories) {
         await prisma.category.upsert({
-            where: { slug: c.slug }, // slug is unique
-            update: {},
-            create: {
-                slug: c.slug,
-                name: c.name,
-            },
+            where: { slug: c.slug }, // ✅ use slug, since it's unique
+            update: {},              // no updates for now
+            create: c,
         });
     }
 
-    console.log("✅ Categories seeded with cuid IDs");
+    console.log("✅ Categories seeded");
 }
 
 main()
     .catch((e) => {
-        console.error("❌ Seed failed:", e);
+        console.error(e);
         process.exit(1);
     })
-    .finally(() => prisma.$disconnect());
+    .finally(async () => {
+        await prisma.$disconnect();
+    });

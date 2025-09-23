@@ -1,12 +1,11 @@
 import { Router } from "express";
 import { requireAuth } from "../../middleware/auth";
-import { getAssets, createAsset } from "./assets.controller";
-import { validate } from "../../middleware/validate";
-import { createAssetSchema } from "./assets.schema";
+import { getAssetsHandler, createAssetHandler } from "./assets.controller";
 
 const router = Router();
 
-router.get("/", requireAuth, getAssets);
-router.post("/", requireAuth, validate(createAssetSchema), createAsset);
+// Protect routes with JWT
+router.get("/", requireAuth, getAssetsHandler);
+router.post("/", requireAuth, createAssetHandler);
 
 export default router;
