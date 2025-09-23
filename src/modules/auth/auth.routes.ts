@@ -4,7 +4,7 @@ import { validate } from "../../middleware/validate";
 import { authLimiter } from "../../middleware/rateLimit";
 import { login, register } from "./auth.controller";
 // @ts-ignore
-import { loginSchema, registerSchema } from "./auth.schemas";
+import { loginSchema, registerSchema } from "./auth.schema";
 
 const router = Router();
 router.post("/register", authLimiter, validate(registerSchema), register);

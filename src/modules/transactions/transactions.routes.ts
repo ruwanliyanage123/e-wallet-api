@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireAuth } from "../../middleware/auth";
 import { validate } from "../../middleware/validate";
-import { createHoldingSchema, createTransactionSchema } from "./transactions.schemas";
+import { createHoldingSchema, createTransactionSchema } from "./transactions.schema";
 import { createHolding, listHoldings, createTransaction, listTransactions } from "./transactions.controller";
 
 const router = Router();

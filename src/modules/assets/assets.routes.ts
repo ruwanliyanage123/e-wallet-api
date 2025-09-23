@@ -2,7 +2,7 @@ import { Router } from "express";
 import { requireAuth } from "../../middleware/auth";
 import { getAssets, createAsset } from "./assets.controller";
 import { validate } from "../../middleware/validate";
-import { createAssetSchema } from "./assets.schemas";
+import { createAssetSchema } from "./assets.schema";
 
 const router = Router();
 

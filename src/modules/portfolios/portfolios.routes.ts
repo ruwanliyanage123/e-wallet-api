@@ -2,7 +2,7 @@ import { Router } from "express";
 import { requireAuth } from "../../middleware/auth";
 import { validate } from "../../middleware/validate";
 // @ts-ignore
-import { createPortfolioSchema } from "./portfolios.schemas";
+import { createPortfolioSchema } from "./portfolios.schema";
 import { createPortfolio, myPortfolios } from "./portfolios.controller";
 
 const router = Router();

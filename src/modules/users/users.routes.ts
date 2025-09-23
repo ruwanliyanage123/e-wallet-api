@@ -2,7 +2,7 @@ import { Router } from "express";
 import { requireAuth } from "../../middleware/auth";
 import { getMe, updateUser } from "./users.controller";
 import { validate } from "../../middleware/validate";
-import { updateUserSchema } from "./users.schemas";
+import { updateUserSchema } from "./users.schema";
 
 const router = Router();
 
