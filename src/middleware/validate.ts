@@ -1,9 +1,13 @@
-import { NextFunction, Request, Response } from "express";
-import { ZodSchema } from "zod";
+import {AnyZodObject} from "zod";
+import {Request, Response, NextFunction} from "express";
 
 export const validate =
-    (schema: ZodSchema) => (req: Request, res: Response, next: NextFunction) => {
-        const result = schema.safeParse({ body: req.body, query: req.query, params: req.params });
-        if (!result.success) return res.status(400).json({ error: result.error.flatten() });
-        next();
-    };
+    (schema: AnyZodObject) =>
+        (req: Request, res: Response, next: NextFunction) => {
+            try {
+                schema.parse(req.body); // ✅ validate req.body directly
+                next();
+            } catch (err: any) {
+                return res.status(400).json({error: err.format()});
+            }
+        };

@@ -1,10 +1,12 @@
 import { Router } from "express";
+import { requireAuth } from "../../middleware/auth";
+import { getAssets, createAsset } from "./assets.controller";
 import { validate } from "../../middleware/validate";
 import { createAssetSchema } from "./assets.schemas";
-import { createAsset, listAssets } from "./assets.controller";
-import { requireAuth } from "../../middleware/auth";
 
 const router = Router();
-router.get("/", requireAuth, listAssets);
+
+router.get("/", requireAuth, getAssets);
 router.post("/", requireAuth, validate(createAssetSchema), createAsset);
+
 export default router;
